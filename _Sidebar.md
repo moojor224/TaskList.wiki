@@ -1,5 +1,5 @@
-[TaskList](https://github.com/moojor224/TaskList/wiki/TaskList)
+[TaskList](TaskList)
 
-[Task](Task.md)
+[Task](Task)
 
-[ParallelTask](ParallelTask.md)
+[ParallelTask](ParallelTask)
