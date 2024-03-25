@@ -1,5 +1,5 @@
-[TaskList](TaskList.md)
+[TaskList](./TaskList.md)
 
 [Task](Task.md)
 
-[ParallelTask](ParalellTask.md)
+[ParallelTask](ParallelTask.md)
