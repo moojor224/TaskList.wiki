@@ -4,4 +4,4 @@
 
 [ParallelTask](ParalellTask.md)
 
-[new page](new page.md)
+[new page]("new page.md")
