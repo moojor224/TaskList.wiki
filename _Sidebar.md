@@ -1,5 +1,5 @@
-[TaskList](TaskList)
+[TaskList](TaskList) - run multiple tasks in order
 
-[Task](Task)
+[Task](Task) - a task
 
-[ParallelTask](ParallelTask)
+[ParallelTask](ParallelTask) - run multiple tasks in parallel
