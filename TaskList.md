@@ -1,57 +1,39 @@
 # TaskList
 
-## Usage
+## Class Overview
+
+### Constructor
 
 ```java
-public class Robot extends TimedRobot {
-    public static final XboxController m_Controller = new XboxController(0);
-    public static TaskList list;
+public TaskList();
+```
+creates an empty TaskList
 
-    @Override
-    public void robotInit() {
-        list = new TaskList();
-    }
+----------
 
-    @Override
-    public void robotPeriodic() {
-        list.execute();
-        if (m_Controller.getBButtonPressed()) {
-            list = new TaskList(
-                    SpinUpShooters(),
-                    EjectNote(),
-                    StopMotors());
-        }
-    }
+```java
+public TaskList(Task... tasks);
+```
+creates a TaskList and fills it with the given Tasks
 
-    public static Task SpinUpShooters() {
-        return new Task(() -> {
-            if (shooters.getEncoder().getVelocity() < 4300) { // spin up shooters to 4300 rpm
-                shooters.set(1);
-                return false;
-            }
-            return true;
-        });
-    }
+----------
 
-    public long startTime = 0;
+### Methods
 
-    public static Task EjectNote() {
-        return new Task(() -> {
-            startTime = Clock.systemUTC().millis();
-        }, () -> {
-            if (Clock.systemUTC().millis() - startTime < 1500) { // run intake outwards for 1.5 seconds
-                intake.set(-1);
-                return false;
-            }
-            return true;
-        });
-    }
+```java
+public int size();
+```
+returns the number of remaining Tasks in the TaskList
 
-    public static Task StopMotors() {
-        return new Task(() -> {
-            intake.set(0); // set motors to 0 only once
-            shooters.set(0);
-        }, () -> true);
-    }
-}
+----------
+
+```java
+public Task get(int index);
+```
+returns the Task at the given index
+
+----------
+
+```java
+public void add(Task task);
 ```
